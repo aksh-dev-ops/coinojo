@@ -120,6 +120,14 @@
       color: #229ED9;
     }
 
+    .subhead {
+      margin-top: 18px;
+      font-size: 20px;
+      font-weight: 500;
+      color: #4a4366;
+      line-height: 1.4;
+    }
+
     /* Bullets */
     .bullets {
       list-style: none;
@@ -222,8 +230,9 @@
       .avatar { width: 56px; height: 56px; }
       .brand-name { font-size: 15px; }
       .brand-sub { font-size: 13px; }
-      h1 { margin-top: 26px; font-size: clamp(32px, 9.6vw, 42px); }
-      h1 br { display: none; }
+      h1 { margin-top: 26px; font-size: clamp(24px, 8vw, 42px); }
+      h1 .accent { white-space: nowrap; }
+      .subhead { font-size: 17px; margin-top: 14px; }
       .bullets { margin-top: 28px; gap: 14px; }
       .bullets li { font-size: 16px; gap: 12px; }
       .bullets svg { width: 20px; height: 20px; margin-top: 2px; }
@@ -242,6 +251,34 @@
       .dot, .cta::after { animation: none; }
     }
   </style>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zm7qffg4yb");
+  </script>
+  <!-- End Microsoft Clarity -->
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '868897596207227');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=868897596207227&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
 </head>
 <body>
   <main>
@@ -256,22 +293,23 @@
     </div>
 
     <h1>
-      I publish every <br>gold trade.
-      <span class="accent">Even the losing ones.</span>
+      FREE VIP
+      <span class="accent">Trading Community</span>
     </h1>
+    <p class="subhead"><strong>Get 2-3 Daily Premium Trading Signals with 93% Accuracy.</strong></p>
 
     <ul class="bullets">
       <li>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 13l5 6L21 4" stroke="#229ED9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Entry point, stop loss and 3 take-profit levels
+        Detailed Entry & Profit Levels with SLs
       </li>
       <li>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 13l5 6L21 4" stroke="#229ED9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Losing trades stay visible, I never delete anything
+        Proper Risk Management Strategy
       </li>
       <li>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 13l5 6L21 4" stroke="#229ED9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Free: the broker pays me, not you
+        No Paid Subscription & No Profit Share
       </li>
     </ul>
 
@@ -279,8 +317,8 @@
     <a class="cta" href="https://t.me/Coinojo" target="_blank" rel="noopener">
       <svg class="cta-icon" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M2.3 11.2 20.6 4.1c.9-.3 1.6.2 1.3 1.5l-3.1 14.7c-.2 1.1-.9 1.3-1.8.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.8-7.9c.4-.3-.1-.5-.6-.2L6.6 14.3 2 12.8c-1-.3-1-1 .3-1.6Z"/></svg>
       <span class="cta-text">
-        <span class="cta-title">Join my Telegram</span>
-        <span class="cta-sub">Free · 1,565 members</span>
+        <span class="cta-title">Join Telegram</span>
+        <span class="cta-sub">FREE VIP COMMUNITY</span>
       </span>
     </a>
 
