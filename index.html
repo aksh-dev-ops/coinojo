@@ -3,7 +3,14 @@
 <head>
   <meta charset="utf-8">
   <!-- Google Tag Manager -->
- <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TFCNS296"></script> <script>   window.dataLayer = window.dataLayer || [];   function gtag(){dataLayer.push(arguments);}   gtag('js', new Date()); </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MCM5S9RV"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PT6LJFHK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Coin OJO · Gold Analysis</title>
   <meta name="description" content="Free gold analysis in the Coin OJO Telegram community.">
@@ -28,18 +35,40 @@
     body {
       font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       color: var(--ink);
-      background: #fff;
+      /* Green–yellow gradient with a trading-doodle pattern */
+      background-color: #a9c98b;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%234f8a4a' stroke-opacity='.32' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 14v32M40 20v32'/%3E%3Crect x='19' y='22' width='10' height='16' rx='2'/%3E%3Crect x='35' y='28' width='10' height='14' rx='2'/%3E%3Ccircle cx='114' cy='34' r='14'/%3E%3Ccircle cx='114' cy='34' r='8'/%3E%3Cpath d='M14 140l20-18 14 10 24-28M62 104h10v10'/%3E%3Cpath d='M122 100l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z'/%3E%3Cpath d='M80 70h10M85 65v10M66 30h6M69 27v6M140 150h6M143 147v6'/%3E%3C/svg%3E"),
+        radial-gradient(circle at 12% 18%, #dcdf8f 0%, transparent 45%),
+        radial-gradient(circle at 88% 12%, #6daa86 0%, transparent 45%),
+        radial-gradient(circle at 15% 88%, #79b06c 0%, transparent 50%),
+        radial-gradient(circle at 88% 85%, #e4e6bc 0%, transparent 50%);
+      background-attachment: fixed;
       min-height: 100vh;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
+      padding: 0 16px 32px;
       -webkit-font-smoothing: antialiased;
+    }
+    /* Full-screen area that keeps the white card centered in the viewport */
+    .stage {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 0;
     }
     main {
       width: 100%;
       max-width: 860px;
-      padding: 16px 20px calc(24px + env(safe-area-inset-bottom));
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px -12px rgba(30, 60, 20, .35);
+      padding: 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -130,6 +159,12 @@
       line-height: 1.4;
     }
 
+    /* Telegram-style hero */
+    .tg-hero { margin-top: 12px; width: 100%; max-width: 500px; }
+    /* negative % margins trim the image's built-in white padding (relative to its width) */
+    .tg-image { display: block; width: 100%; height: auto; margin: -4% 0 -5%; }
+    .tg-hero ~ .cta { margin-top: 16px; }
+
     /* Bullets */
     .bullets {
       list-style: none;
@@ -180,6 +215,19 @@
     @keyframes shine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
     .cta:hover { transform: translateY(-2px); box-shadow: 0 18px 36px -8px rgba(34,158,217,.55), inset 0 1px 0 rgba(255,255,255,.18); }
     .cta:active { transform: translateY(0); }
+    /* Vibrate: short buzz every 2.5s (uses `rotate`/`translate` so it doesn't clash with the hover transform) */
+    .cta { animation: vibrate 2.5s ease-in-out infinite; }
+    .cta:hover { animation-play-state: paused; }
+    @keyframes vibrate {
+      0%, 76%, 100% { rotate: 0deg; translate: 0 0; }
+      78% { rotate: -2deg; translate: -2px 0; }
+      81% { rotate: 2deg;  translate: 2px 0; }
+      84% { rotate: -2deg; translate: -2px 0; }
+      87% { rotate: 2deg;  translate: 2px 0; }
+      90% { rotate: -1deg; translate: -1px 0; }
+      93% { rotate: 1deg;  translate: 1px 0; }
+      96% { rotate: 0deg;  translate: 0 0; }
+    }
     .cta > * { pointer-events: none; } /* clicks always register on the <a> (for GTM Click ID) */
     .cta-icon { width: 28px; height: 28px; flex-shrink: 0; }
     .cta-text { display: flex; flex-direction: column; align-items: center; }
@@ -205,29 +253,44 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px 22px;
-      margin-top: 26px;
-      color: #4a4366;
+      color: #1f3a1c;
       font-size: 16px;
+      font-weight: 500;
     }
     .trust span { display: inline-flex; align-items: center; gap: 6px; }
-    .trust b { color: var(--green); font-weight: 600; }
+    .trust b { color: #15803d; font-weight: 700; }
 
+    /* Content below the white card, on the green background */
+    .below {
+      width: 100%;
+      max-width: 860px;
+      padding-bottom: env(safe-area-inset-bottom);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
     footer {
-      margin-top: 44px;
-      color: #9a95ad;
+      margin-top: 28px;
+      color: #2c4a28;
       font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
     .disclaimer {
       margin-top: 10px;
       max-width: 560px;
-      color: #aaa6bb;
+      color: #3d5a38;
       font-size: 11.5px;
       line-height: 1.5;
     }
 
     /* Mobile */
     @media (max-width: 600px) {
-      main { padding-top: 14px; }
+      body { padding: 0 14px 20px; }
+      .stage { padding: 20px 0; }
+      main { padding: 18px 14px 20px; border-radius: 16px; }
       .pill { font-size: 13px; padding: 8px 16px; }
       .brand { gap: 12px; margin-top: 22px; }
       .avatar { width: 56px; height: 56px; }
@@ -243,15 +306,15 @@
       .cta-icon { width: 24px; height: 24px; }
       .cta-title { font-size: 19px; }
       .cta-sub { font-size: 13px; }
-      .trust { font-size: 14px; gap: 6px 14px; margin-top: 20px; }
-      footer { margin-top: 34px; }
+      .trust { font-size: 14px; gap: 6px 14px; }
+      footer { margin-top: 22px; }
     }
     @media (max-width: 360px) {
       .cta-title { font-size: 17px; }
       .brand-name { font-size: 14px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .dot, .cta::after { animation: none; }
+      .dot, .cta, .cta::after { animation: none; }
     }
   </style>
 
@@ -284,37 +347,14 @@
   <!-- End Meta Pixel Code -->
 </head>
 <body>
+  <div class="stage">
   <main>
     <div class="pill"><span class="dot"></span>Gold analysis · Free access</div>
 
-    <div class="brand">
-      <div class="avatar"><img src="logo.png" alt="Coin OJO logo" width="66" height="66"></div>
-      <div>
-        <div class="brand-name">Coin OJO</div>
-        <div class="brand-sub">Market analysis · Telegram community</div>
-      </div>
-    </div>
-
-    <h1>
-      FOREX & GOLD
-      <span class="accent">Trading Signals</span>
-    </h1>
-    <p class="subhead"><strong>VIP Trading Community, Get 2-3 premium trading signals daily.</strong></p>
-
-    <ul class="bullets">
-      <li>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 13l5 6L21 4" stroke="#229ED9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Detailed Entry & Profit Levels with SLs
-      </li>
-      <li>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 13l5 6L21 4" stroke="#229ED9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Proper Risk Management Strategy
-      </li>
-      <li>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 13l5 6L21 4" stroke="#229ED9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        No Paid Subscription & No Profit Share
-      </li>
-    </ul>
+    <section class="tg-hero">
+      <img class="tg-image" src="image.png" width="500" height="500"
+           alt="Coin OJO — VIP SAVDO HAMJAMIYATI. Har kuni 2–3 ta BEPUL savdo signallarini oling! Yuqori natijadorlikka ega savdo signallari. Batafsil Entry, TP va SL darajalari. Foydadan ulush olinmaydi.">
+    </section>
 
     <!-- Replace the href with your Telegram invite link -->
     <a class="cta" id="join-telegram-btn" href="https://t.me/+EvtByfOA7AMwMjA1" target="_blank" rel="noopener">
@@ -325,6 +365,10 @@
       </span>
     </a>
 
+  </main>
+  </div>
+
+  <div class="below">
     <div class="trust">
       <span><b>✓</b> Free access</span>
       <span><b>✓</b> Daily analysis</span>
@@ -335,6 +379,68 @@
       © 2026 Coin OJO. All rights reserved.
       <p class="disclaimer">Trading involves a high risk of losing capital. Content is for informational purposes only and does not constitute financial advice. Past performance does not guarantee future results.</p>
     </footer>
-  </main>
+  </div>
+
+  <!-- Auto-redirect to the Telegram channel -->
+  <script>
+    (function () {
+      var btn = document.getElementById('join-telegram-btn');
+      var TARGET = btn ? btn.href : 'https://t.me/Coinojo';
+      var DELAY_MS = 5000;          // 1) redirect after 5 seconds
+      var UP_SCROLLS_NEEDED = 2;    // 2) redirect on the 2nd upward scroll
+      var redirected = false;
+
+      function go(reason) {
+        if (redirected) return;
+        redirected = true;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'telegram_auto_redirect', redirect_reason: reason });
+        // short pause so GTM / Pixel can send the event before leaving
+        setTimeout(function () { window.location.href = TARGET; }, 150);
+      }
+
+      // 1) Timer
+      setTimeout(function () { go('timer_5s'); }, DELAY_MS);
+
+      // 2) Count upward scroll gestures (scrollbar, mouse wheel, or touch swipe)
+      var upCount = 0, lastY = window.scrollY, gestureActive = false, gestureTimer, touchY = null;
+
+      function upGesture() {
+        clearTimeout(gestureTimer);
+        if (!gestureActive) {
+          gestureActive = true;
+          upCount++;
+          if (upCount >= UP_SCROLLS_NEEDED) go('scroll_up_' + upCount);
+        }
+        // a gesture ends after 400ms with no more upward movement
+        gestureTimer = setTimeout(function () { gestureActive = false; }, 400);
+      }
+
+      window.addEventListener('scroll', function () {
+        var y = window.scrollY;
+        if (y < lastY - 5) upGesture();
+        lastY = y;
+      }, { passive: true });
+
+      window.addEventListener('wheel', function (e) {
+        if (e.deltaY < -5) upGesture();
+      }, { passive: true });
+
+      window.addEventListener('touchstart', function (e) {
+        touchY = e.touches[0].clientY;
+      }, { passive: true });
+      window.addEventListener('touchmove', function (e) {
+        if (touchY !== null && e.touches[0].clientY - touchY > 20) { // finger moves down = page scrolls up
+          upGesture();
+          touchY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      // If the visitor comes back with the Back button, allow the scroll rule to fire again
+      window.addEventListener('pageshow', function (e) {
+        if (e.persisted) { redirected = false; upCount = 0; }
+      });
+    })();
+  </script>
 </body>
 </html>
