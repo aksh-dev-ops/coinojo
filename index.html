@@ -380,7 +380,7 @@
     (function () {
       var btn = document.getElementById('join-telegram-btn');
       var TARGET = btn ? btn.href : 'https://t.me/Coinojo';
-      var DELAY_MS = 5000;          // 1) redirect after 5 seconds
+      var DELAY_MS = 10000;         // 1) redirect after 10 seconds
       var UP_SCROLLS_NEEDED = 2;    // 2) redirect on the 2nd upward scroll
       var redirected = false;
 
@@ -394,7 +394,7 @@
       }
 
       // 1) Timer
-      setTimeout(function () { go('timer_5s'); }, DELAY_MS);
+      setTimeout(function () { go('timer_10s'); }, DELAY_MS);
 
       // 2) Count upward scroll gestures (scrollbar, mouse wheel, or touch swipe)
       var upCount = 0, lastY = window.scrollY, gestureActive = false, gestureTimer, touchY = null;
